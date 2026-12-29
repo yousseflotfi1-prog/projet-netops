@@ -15,6 +15,96 @@
    - Sur la sandbox Catalyst Center en direct (`https://sandboxdnac.cisco.com`), le campus compte **4 équipements** : `sw1` (`10.10.20.175`), `sw2` (`10.10.20.176`), `sw3` (`10.10.20.177`) et `sw4` (`10.10.20.178`).
    - Les 4 équipements ont l'état `"reachabilityStatus": "Reachable"` : **aucun équipement n'est injoignable** lors du relevé. *(Note : dans les données enregistrées du dossier `planb`, on compte 5 équipements dont `atlas-acc-02` est `"Unreachable"`.)*
 
+---
+
+## Niveau 1 · Premier script Python : l'inventaire
+
+1. **À quoi sert le paramètre `timeout` ? Que se passe-t-il sans lui si la sandbox ne répond plus ?**
+   - Le paramètre `timeout=DELAI` (ici `15` secondes) fixe la durée maximale d'attente d'une réponse du serveur HTTP avant d'abandonner la requête et de lever l'exception `requests.exceptions.Timeout`.
+   - Par défaut dans `requests`, il n'y a **aucune limite de temps** (`timeout=None`) : sans lui, si la sandbox plante ou qu'un pare-feu bloque les paquets sans répondre, le script Python resterait **bloqué indéfiniment**.
+
+2. **Que fait `raise_for_status()` ?**
+   - Elle vérifie le code de retour HTTP de la réponse : si c'est un succès (`2xx`), le programme continue ; si c'est une erreur client (`4xx`, comme `401`) ou serveur (`5xx`), elle lève immédiatement une exception `HTTPError`, que `executer()` intercepte pour afficher un message clair sans trace Python.
+
+3. **Pourquoi ranger les mots de passe dans `.env` plutôt que dans le code ?**
+   - **Sécurité** : le code Python est enregistré dans Git ; séparer les secrets dans `.env` (exclu par `.gitignore`) évite de publier des mots de passe dans l'historique du dépôt.
+   - **Maintenabilité** : on peut changer de serveur ou de mot de passe (par exemple quand une session sandbox est relancée) sans toucher au code Python.
+
+4. **`verify=False` désactive la vérification du certificat : quel risque en production ?**
+   - Désactiver la vérification du certificat TLS empêche Python de vérifier l'identité réelle du serveur distant.
+   - En production, cela ouvre la porte à une attaque de **l'homme du milieu (*Man-in-the-Middle*)** : un attaquant sur le réseau pourrait présenter un faux certificat, intercepter la connexion HTTPS et **voler en clair les mots de passe / jetons API** ou falsifier les réponses.
+---
+
+## Niveau 1 · Premier script Python : l'inventaire
+
+1. **À quoi sert le paramètre `timeout` ? Que se passe-t-il sans lui si la sandbox ne répond plus ?**
+   - Le paramètre `timeout=DELAI` (ici `15` secondes) fixe la durée maximale d'attente d'une réponse du serveur HTTP avant d'abandonner la requête et de lever l'exception `requests.exceptions.Timeout`.
+   - Par défaut dans `requests`, il n'y a **aucune limite de temps** (`timeout=None`) : sans lui, si la sandbox plante ou qu'un pare-feu bloque les paquets sans répondre, le script Python resterait **bloqué indéfiniment**.
+
+2. **Que fait `raise_for_status()` ?**
+   - Elle vérifie le code de retour HTTP de la réponse : si c'est un succès (`2xx`), le programme continue ; si c'est une erreur client (`4xx`, comme `401`) ou serveur (`5xx`), elle lève immédiatement une exception `HTTPError`, que `executer()` intercepte pour afficher un message clair sans trace Python.
+
+3. **Pourquoi ranger les mots de passe dans `.env` plutôt que dans le code ?**
+   - **Sécurité** : le code Python est enregistré dans Git ; séparer les secrets dans `.env` (exclu par `.gitignore`) évite de publier des mots de passe dans l'historique du dépôt.
+   - **Maintenabilité** : on peut changer de serveur ou de mot de passe (par exemple quand une session sandbox est relancée) sans toucher au code Python.
+
+4. **`verify=False` désactive la vérification du certificat : quel risque en production ?**
+   - Désactiver la vérification du certificat TLS empêche Python de vérifier l'identité réelle du serveur distant.
+   - En production, cela ouvre la porte à une attaque de **l'homme du milieu (*Man-in-the-Middle*)** : un attaquant sur le réseau pourrait présenter un faux certificat, intercepter la connexion HTTPS et **voler en clair les mots de passe / jetons API** ou falsifier les réponses.
+---
+
+## Niveau 1 · Premier script Python : l'inventaire
+
+1. **À quoi sert le paramètre `timeout` ? Que se passe-t-il sans lui si la sandbox ne répond plus ?**
+   - Le paramètre `timeout=DELAI` (ici `15` secondes) fixe la durée maximale d'attente d'une réponse du serveur HTTP avant d'abandonner la requête et de lever l'exception `requests.exceptions.Timeout`.
+   - Par défaut dans `requests`, il n'y a **aucune limite de temps** (`timeout=None`) : sans lui, si la sandbox plante ou qu'un pare-feu bloque les paquets sans répondre, le script Python resterait **bloqué indéfiniment**.
+
+2. **Que fait `raise_for_status()` ?**
+   - Elle vérifie le code de retour HTTP de la réponse : si c'est un succès (`2xx`), le programme continue ; si c'est une erreur client (`4xx`, comme `401`) ou serveur (`5xx`), elle lève immédiatement une exception `HTTPError`, que `executer()` intercepte pour afficher un message clair sans trace Python.
+
+3. **Pourquoi ranger les mots de passe dans `.env` plutôt que dans le code ?**
+   - **Sécurité** : le code Python est enregistré dans Git ; séparer les secrets dans `.env` (exclu par `.gitignore`) évite de publier des mots de passe dans l'historique du dépôt.
+   - **Maintenabilité** : on peut changer de serveur ou de mot de passe (par exemple quand une session sandbox est relancée) sans toucher au code Python.
+
+4. **`verify=False` désactive la vérification du certificat : quel risque en production ?**
+   - Désactiver la vérification du certificat TLS empêche Python de vérifier l'identité réelle du serveur distant.
+   - En production, cela ouvre la porte à une attaque de **l'homme du milieu (*Man-in-the-Middle*)** : un attaquant sur le réseau pourrait présenter un faux certificat, intercepter la connexion HTTPS et **voler en clair les mots de passe / jetons API** ou falsifier les réponses.
+---
+
+## Niveau 1 · Premier script Python : l'inventaire
+
+1. **À quoi sert le paramètre `timeout` ? Que se passe-t-il sans lui si la sandbox ne répond plus ?**
+   - Le paramètre `timeout=DELAI` (ici `15` secondes) fixe la durée maximale d'attente d'une réponse du serveur HTTP avant d'abandonner la requête et de lever l'exception `requests.exceptions.Timeout`.
+   - Par défaut dans `requests`, il n'y a **aucune limite de temps** (`timeout=None`) : sans lui, si la sandbox plante ou qu'un pare-feu bloque les paquets sans répondre, le script Python resterait **bloqué indéfiniment**.
+
+2. **Que fait `raise_for_status()` ?**
+   - Elle vérifie le code de retour HTTP de la réponse : si c'est un succès (`2xx`), le programme continue ; si c'est une erreur client (`4xx`, comme `401`) ou serveur (`5xx`), elle lève immédiatement une exception `HTTPError`, que `executer()` intercepte pour afficher un message clair sans trace Python.
+
+3. **Pourquoi ranger les mots de passe dans `.env` plutôt que dans le code ?**
+   - **Sécurité** : le code Python est enregistré dans Git ; séparer les secrets dans `.env` (exclu par `.gitignore`) évite de publier des mots de passe dans l'historique du dépôt.
+   - **Maintenabilité** : on peut changer de serveur ou de mot de passe (par exemple quand une session sandbox est relancée) sans toucher au code Python.
+
+4. **`verify=False` désactive la vérification du certificat : quel risque en production ?**
+   - Désactiver la vérification du certificat TLS empêche Python de vérifier l'identité réelle du serveur distant.
+   - En production, cela ouvre la porte à une attaque de **l'homme du milieu (*Man-in-the-Middle*)** : un attaquant sur le réseau pourrait présenter un faux certificat, intercepter la connexion HTTPS et **voler en clair les mots de passe / jetons API** ou falsifier les réponses.
+---
+
+## Niveau 1 · Premier script Python : l'inventaire
+
+1. **À quoi sert le paramètre `timeout` ? Que se passe-t-il sans lui si la sandbox ne répond plus ?**
+   - Le paramètre `timeout=DELAI` (ici `15` secondes) fixe la durée maximale d'attente d'une réponse du serveur HTTP avant d'abandonner la requête et de lever l'exception `requests.exceptions.Timeout`.
+   - Par défaut dans `requests`, il n'y a **aucune limite de temps** (`timeout=None`) : sans lui, si la sandbox plante ou qu'un pare-feu bloque les paquets sans répondre, le script Python resterait **bloqué indéfiniment**.
+
+2. **Que fait `raise_for_status()` ?**
+   - Elle vérifie le code de retour HTTP de la réponse : si c'est un succès (`2xx`), le programme continue ; si c'est une erreur client (`4xx`, comme `401`) ou serveur (`5xx`), elle lève immédiatement une exception `HTTPError`, que `executer()` intercepte pour afficher un message clair sans trace Python.
+
+3. **Pourquoi ranger les mots de passe dans `.env` plutôt que dans le code ?**
+   - **Sécurité** : le code Python est enregistré dans Git ; séparer les secrets dans `.env` (exclu par `.gitignore`) évite de publier des mots de passe dans l'historique du dépôt.
+   - **Maintenabilité** : on peut changer de serveur ou de mot de passe (par exemple quand une session sandbox est relancée) sans toucher au code Python.
+
+4. **`verify=False` désactive la vérification du certificat : quel risque en production ?**
+   - Désactiver la vérification du certificat TLS empêche Python de vérifier l'identité réelle du serveur distant.
+   - En production, cela ouvre la porte à une attaque de **l'homme du milieu (*Man-in-the-Middle*)** : un attaquant sur le réseau pourrait présenter un faux certificat, intercepter la connexion HTTPS et **voler en clair les mots de passe / jetons API** ou falsifier les réponses.
 4. **Quel code renvoie la requête sans jeton, et que signifie-t-il ?**
    - Elle renvoie le code **`401 Unauthorized`**, qui signifie que l'accès à la ressource nécessite une authentification valide et qu'aucun jeton (ou un jeton invalide) n'a été fourni.
 
@@ -60,3 +150,22 @@ Exemple avec la requête **« 3. Un équipement par son nom »** pour `sw1` :
     "version": "1.0"
   }
   ```
+  
+---
+
+## Niveau 1 · Premier script Python : l'inventaire
+
+1. **À quoi sert le paramètre `timeout` ? Que se passe-t-il sans lui si la sandbox ne répond plus ?**
+   - Le paramètre `timeout=DELAI` (ici `15` secondes) fixe la durée maximale d'attente d'une réponse du serveur HTTP avant d'abandonner la requête et de lever l'exception `requests.exceptions.Timeout`.
+   - Par défaut dans `requests`, il n'y a **aucune limite de temps** (`timeout=None`) : sans lui, si la sandbox plante ou qu'un pare-feu bloque les paquets sans répondre, le script Python resterait **bloqué indéfiniment**.
+
+2. **Que fait `raise_for_status()` ?**
+   - Elle vérifie le code de retour HTTP de la réponse : si c'est un succès (`2xx`), le programme continue ; si c'est une erreur client (`4xx`, comme `401`) ou serveur (`5xx`), elle lève immédiatement une exception `HTTPError`, que `executer()` intercepte pour afficher un message clair sans trace Python.
+
+3. **Pourquoi ranger les mots de passe dans `.env` plutôt que dans le code ?**
+   - **Sécurité** : le code Python est enregistré dans Git ; séparer les secrets dans `.env` (exclu par `.gitignore`) évite de publier des mots de passe dans l'historique du dépôt.
+   - **Maintenabilité** : on peut changer de serveur ou de mot de passe (par exemple quand une session sandbox est relancée) sans toucher au code Python.
+
+4. **`verify=False` désactive la vérification du certificat : quel risque en production ?**
+   - Désactiver la vérification du certificat TLS empêche Python de vérifier l'identité réelle du serveur distant.
+   - En production, cela ouvre la porte à une attaque de **l'homme du milieu (*Man-in-the-Middle*)** : un attaquant sur le réseau pourrait présenter un faux certificat, intercepter la connexion HTTPS et **voler en clair les mots de passe / jetons API** ou falsifier les réponses.

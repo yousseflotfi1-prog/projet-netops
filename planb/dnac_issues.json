@@ -1,0 +1,62 @@
+{
+  "version": "1.0",
+  "totalCount": 4,
+  "response": [
+    {
+      "issueId": "0001-aaaa-4bbb-8ccc-dddddddddddd",
+      "name": "Network Device 10.10.20.82 Is Unreachable From Controller",
+      "siteId": "",
+      "deviceId": "6d0c3f2e-0000-4000-8000-000000000003",
+      "deviceRole": "",
+      "aiDriven": "No",
+      "clientMac": null,
+      "issue_occurence_count": 3,
+      "status": "active",
+      "priority": "P1",
+      "category": "Availability",
+      "last_occurence_time": 1797324000000
+    },
+    {
+      "issueId": "0002-aaaa-4bbb-8ccc-dddddddddddd",
+      "name": "Interface GigabitEthernet1/0/24 is down on atlas-acc-01",
+      "siteId": "",
+      "deviceId": "6d0c3f2e-0000-4000-8000-000000000002",
+      "deviceRole": "",
+      "aiDriven": "No",
+      "clientMac": null,
+      "issue_occurence_count": 12,
+      "status": "active",
+      "priority": "P2",
+      "category": "Connectivity",
+      "last_occurence_time": 1797324000000
+    },
+    {
+      "issueId": "0003-aaaa-4bbb-8ccc-dddddddddddd",
+      "name": "High CPU utilization on atlas-wlc-01",
+      "siteId": "",
+      "deviceId": "6d0c3f2e-0000-4000-8000-000000000004",
+      "deviceRole": "",
+      "aiDriven": "No",
+      "clientMac": null,
+      "issue_occurence_count": 5,
+      "status": "active",
+      "priority": "P3",
+      "category": "Device",
+      "last_occurence_time": 1797324000000
+    },
+    {
+      "issueId": "0004-aaaa-4bbb-8ccc-dddddddddddd",
+      "name": "Wireless clients failed to connect - Authentication failure",
+      "siteId": "",
+      "deviceId": "6d0c3f2e-0000-4000-8000-000000000004",
+      "deviceRole": "",
+      "aiDriven": "No",
+      "clientMac": null,
+      "issue_occurence_count": 21,
+      "status": "resolved",
+      "priority": "P3",
+      "category": "Onboarding",
+      "last_occurence_time": 1797324000000
+    }
+  ]
+}

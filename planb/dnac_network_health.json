@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "response": [
+    {
+      "time": "2026-12-23T09:00:00.000+0000",
+      "healthScore": 75,
+      "totalCount": 5,
+      "goodCount": 3,
+      "unmonCount": 0,
+      "fairCount": 1,
+      "badCount": 1,
+      "entity": null,
+      "timeinMillis": 1797325200000
+    }
+  ],
+  "measuredBy": "global",
+  "latestMeasuredByEntity": null,
+  "latestHealthScore": 75,
+  "monitoredDevices": 5,
+  "monitoredHealthyDevices": 3,
+  "monitoredUnHealthyDevices": 2,
+  "unMonitoredDevices": 0
+}

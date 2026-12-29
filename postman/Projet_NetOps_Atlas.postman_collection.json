@@ -1,0 +1,678 @@
+{
+  "info": {
+    "name": "Projet NetOps Atlas",
+    "description": "Requêtes du projet NetOps Atlas Distribution : Catalyst Center, routeur IOS XE en RESTCONF, APIC ACI. Renseigner les variables de la collection avant de commencer.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 · Catalyst Center (campus)",
+      "item": [
+        {
+          "name": "1. Obtenir un jeton",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{dnac_url}}/dna/system/api/v1/auth/token",
+            "description": "Authentification HTTP basic ; le jeton est rangé dans la variable dnac_token.",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{dnac_user}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{dnac_password}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Code 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('dnac_token', pm.response.json().Token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Lister les équipements",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Auth-Token",
+                "value": "{{dnac_token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{dnac_url}}/dna/intent/api/v1/network-device",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Code 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Un équipement par son nom",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Auth-Token",
+                "value": "{{dnac_token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{dnac_url}}/dna/intent/api/v1/network-device?hostname={{hostname}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Code 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. Santé du réseau",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Auth-Token",
+                "value": "{{dnac_token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{dnac_url}}/dna/intent/api/v1/network-health",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Code 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. Santé des clients",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Auth-Token",
+                "value": "{{dnac_token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{dnac_url}}/dna/intent/api/v1/client-health",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Code 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6. Incidents",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Auth-Token",
+                "value": "{{dnac_token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{dnac_url}}/dna/intent/api/v1/issues",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Code 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7. Erreur volontaire : sans jeton",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{dnac_url}}/dna/intent/api/v1/network-device",
+            "description": "Doit répondre 401 : sans jeton, l'API refuse."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Code 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2 · Routeur IOS XE (RESTCONF)",
+      "item": [
+        {
+          "name": "1. Nom du routeur",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/yang-data+json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/yang-data+json"
+              }
+            ],
+            "url": "https://{{xe_host}}:{{xe_restconf_port}}/restconf/data/Cisco-IOS-XE-native:native/hostname",
+            "description": "",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{xe_user}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{xe_password}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Code 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Interfaces (configuration)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/yang-data+json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/yang-data+json"
+              }
+            ],
+            "url": "https://{{xe_host}}:{{xe_restconf_port}}/restconf/data/ietf-interfaces:interfaces",
+            "description": "",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{xe_user}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{xe_password}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Code 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Créer la Loopback de l'étudiant",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/yang-data+json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/yang-data+json"
+              }
+            ],
+            "url": "https://{{xe_host}}:{{xe_restconf_port}}/restconf/data/ietf-interfaces:interfaces/interface={{loopback}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ietf-interfaces:interface\": {\n    \"name\": \"{{loopback}}\",\n    \"description\": \"Projet Atlas - etudiant {{etudiant}}\",\n    \"type\": \"iana-if-type:softwareLoopback\",\n    \"enabled\": true,\n    \"ietf-ip:ipv4\": {\n      \"address\": [\n        {\n          \"ip\": \"{{loopback_ip}}\",\n          \"netmask\": \"255.255.255.255\"\n        }\n      ]\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{xe_user}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{xe_password}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Code 201 ou 204', () => pm.expect(pm.response.code).to.be.oneOf([201, 204]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. Relire la Loopback",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/yang-data+json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/yang-data+json"
+              }
+            ],
+            "url": "https://{{xe_host}}:{{xe_restconf_port}}/restconf/data/ietf-interfaces:interfaces/interface={{loopback}}",
+            "description": "",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{xe_user}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{xe_password}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Code 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. Supprimer la Loopback",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/yang-data+json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/yang-data+json"
+              }
+            ],
+            "url": "https://{{xe_host}}:{{xe_restconf_port}}/restconf/data/ietf-interfaces:interfaces/interface={{loopback}}",
+            "description": "",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{xe_user}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{xe_password}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Code 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3 · APIC (datacenter ACI)",
+      "item": [
+        {
+          "name": "1. Se connecter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apic_url}}/api/aaaLogin.json",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"aaaUser\": {\n    \"attributes\": {\n      \"name\": \"{{apic_user}}\",\n      \"pwd\": \"{{apic_password}}\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Code 200', () => pm.response.to.have.status(200));",
+                  "// Postman garde le cookie APIC-cookie pour les requêtes suivantes"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Lister les tenants",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apic_url}}/api/class/fvTenant.json",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Code 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Créer le tenant de l'étudiant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apic_url}}/api/mo/uni.json",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fvTenant\": {\n    \"attributes\": {\n      \"name\": \"{{tenant}}\",\n      \"descr\": \"Projet NetOps, etudiant {{etudiant}}\"\n    },\n    \"children\": [\n      {\n        \"fvCtx\": {\n          \"attributes\": {\n            \"name\": \"vrf-prod\"\n          }\n        }\n      },\n      {\n        \"fvBD\": {\n          \"attributes\": {\n            \"name\": \"bd-boutique\"\n          },\n          \"children\": [\n            {\n              \"fvRsCtx\": {\n                \"attributes\": {\n                  \"tnFvCtxName\": \"vrf-prod\"\n                }\n              }\n            },\n            {\n              \"fvSubnet\": {\n                \"attributes\": {\n                  \"ip\": \"{{tenant_subnet}}\"\n                }\n              }\n            }\n          ]\n        }\n      },\n      {\n        \"vzFilter\": {\n          \"attributes\": {\n            \"name\": \"postgresql\"\n          },\n          \"children\": [\n            {\n              \"vzEntry\": {\n                \"attributes\": {\n                  \"name\": \"tcp-5432\",\n                  \"etherT\": \"ip\",\n                  \"prot\": \"tcp\",\n                  \"dFromPort\": \"5432\",\n                  \"dToPort\": \"5432\"\n                }\n              }\n            }\n          ]\n        }\n      },\n      {\n        \"vzBrCP\": {\n          \"attributes\": {\n            \"name\": \"web-vers-db\"\n          },\n          \"children\": [\n            {\n              \"vzSubj\": {\n                \"attributes\": {\n                  \"name\": \"sql\"\n                },\n                \"children\": [\n                  {\n                    \"vzRsSubjFiltAtt\": {\n                      \"attributes\": {\n                        \"tnVzFilterName\": \"postgresql\"\n                      }\n                    }\n                  }\n                ]\n              }\n            }\n          ]\n        }\n      },\n      {\n        \"fvAp\": {\n          \"attributes\": {\n            \"name\": \"boutique\"\n          },\n          \"children\": [\n            {\n              \"fvAEPg\": {\n                \"attributes\": {\n                  \"name\": \"web\"\n                },\n                \"children\": [\n                  {\n                    \"fvRsBd\": {\n                      \"attributes\": {\n                        \"tnFvBDName\": \"bd-boutique\"\n                      }\n                    }\n                  },\n                  {\n                    \"fvRsCons\": {\n                      \"attributes\": {\n                        \"tnVzBrCPName\": \"web-vers-db\"\n                      }\n                    }\n                  }\n                ]\n              }\n            },\n            {\n              \"fvAEPg\": {\n                \"attributes\": {\n                  \"name\": \"db\"\n                },\n                \"children\": [\n                  {\n                    \"fvRsBd\": {\n                      \"attributes\": {\n                        \"tnFvBDName\": \"bd-boutique\"\n                      }\n                    }\n                  },\n                  {\n                    \"fvRsProv\": {\n                      \"attributes\": {\n                        \"tnVzBrCPName\": \"web-vers-db\"\n                      }\n                    }\n                  }\n                ]\n              }\n            }\n          ]\n        }\n      }\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Code 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. Relire le tenant",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apic_url}}/api/mo/uni/tn-{{tenant}}.json?query-target=subtree&target-subtree-class=fvCtx,fvBD,fvAEPg,vzBrCP",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Code 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. Supprimer le tenant",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apic_url}}/api/mo/uni/tn-{{tenant}}.json",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Code 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "etudiant",
+      "value": "E07"
+    },
+    {
+      "key": "dnac_url",
+      "value": "https://adresse-de-la-sandbox"
+    },
+    {
+      "key": "dnac_user",
+      "value": ""
+    },
+    {
+      "key": "dnac_password",
+      "value": ""
+    },
+    {
+      "key": "dnac_token",
+      "value": ""
+    },
+    {
+      "key": "hostname",
+      "value": "nom-d-un-equipement"
+    },
+    {
+      "key": "xe_host",
+      "value": "adresse-du-routeur"
+    },
+    {
+      "key": "xe_restconf_port",
+      "value": "443"
+    },
+    {
+      "key": "xe_user",
+      "value": ""
+    },
+    {
+      "key": "xe_password",
+      "value": ""
+    },
+    {
+      "key": "loopback",
+      "value": "Loopback107"
+    },
+    {
+      "key": "loopback_ip",
+      "value": "10.100.7.1"
+    },
+    {
+      "key": "apic_url",
+      "value": "https://adresse-de-l-apic"
+    },
+    {
+      "key": "apic_user",
+      "value": ""
+    },
+    {
+      "key": "apic_password",
+      "value": ""
+    },
+    {
+      "key": "tenant",
+      "value": "Atlas-E07"
+    },
+    {
+      "key": "tenant_subnet",
+      "value": "10.107.1.1/24"
+    }
+  ]
+}

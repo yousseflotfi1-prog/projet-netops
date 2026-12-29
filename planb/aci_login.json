@@ -1,0 +1,10 @@
+{
+  "totalCount": "1",
+  "imdata": [
+    {
+      "aaaLogin": {
+        "attributes": {"token": "PLAN-B-JETON-APIC-FICTIF", "refreshTimeoutSeconds": "600", "userName": "admin"}
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "response": [
+    {
+      "siteId": "global",
+      "scoreDetail": [
+        {
+          "scoreCategory": {"scoreCategory": "CLIENT_TYPE", "value": "ALL"},
+          "scoreValue": 86,
+          "clientCount": 57,
+          "clientUniqueCount": 57,
+          "starttime": 1797324900000,
+          "endtime": 1797325200000
+        },
+        {
+          "scoreCategory": {"scoreCategory": "CLIENT_TYPE", "value": "WIRED"},
+          "scoreValue": 100,
+          "clientCount": 18,
+          "clientUniqueCount": 18,
+          "starttime": 1797324900000,
+          "endtime": 1797325200000
+        },
+        {
+          "scoreCategory": {"scoreCategory": "CLIENT_TYPE", "value": "WIRELESS"},
+          "scoreValue": 79,
+          "clientCount": 39,
+          "clientUniqueCount": 39,
+          "starttime": 1797324900000,
+          "endtime": 1797325200000
+        }
+      ]
+    }
+  ]
+}

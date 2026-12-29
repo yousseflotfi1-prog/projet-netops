@@ -1,0 +1,70 @@
+{
+  "response": [
+    {
+      "id": "6d0c3f2e-0000-4000-8000-000000000001",
+      "hostname": "atlas-core-01",
+      "managementIpAddress": "10.10.20.80",
+      "platformId": "C9300-24U",
+      "softwareVersion": "17.9.4a",
+      "role": "CORE",
+      "family": "Switches and Hubs",
+      "reachabilityStatus": "Reachable",
+      "upTime": "12 days, 4:31:07.00",
+      "serialNumber": "FCW2214L0VK",
+      "type": "C9300-24U"
+    },
+    {
+      "id": "6d0c3f2e-0000-4000-8000-000000000002",
+      "hostname": "atlas-acc-01",
+      "managementIpAddress": "10.10.20.81",
+      "platformId": "C9300-24U",
+      "softwareVersion": "17.9.4a",
+      "role": "ACCESS",
+      "family": "Switches and Hubs",
+      "reachabilityStatus": "Reachable",
+      "upTime": "12 days, 4:31:07.00",
+      "serialNumber": "FCW2214L0VL",
+      "type": "C9300-24U"
+    },
+    {
+      "id": "6d0c3f2e-0000-4000-8000-000000000003",
+      "hostname": "atlas-acc-02",
+      "managementIpAddress": "10.10.20.82",
+      "platformId": "C9300-24U",
+      "softwareVersion": "17.9.4a",
+      "role": "ACCESS",
+      "family": "Switches and Hubs",
+      "reachabilityStatus": "Unreachable",
+      "upTime": "",
+      "serialNumber": "FCW2214L0VM",
+      "type": "C9300-24U"
+    },
+    {
+      "id": "6d0c3f2e-0000-4000-8000-000000000004",
+      "hostname": "atlas-wlc-01",
+      "managementIpAddress": "10.10.20.51",
+      "platformId": "C9800-CL-K9",
+      "softwareVersion": "17.9.4",
+      "role": "ACCESS",
+      "family": "Wireless Controller",
+      "reachabilityStatus": "Reachable",
+      "upTime": "40 days, 2:10:44.00",
+      "serialNumber": "9MDZK8Q1SD2",
+      "type": "C9800-CL-K9"
+    },
+    {
+      "id": "6d0c3f2e-0000-4000-8000-000000000005",
+      "hostname": "atlas-ap-01",
+      "managementIpAddress": "10.10.20.243",
+      "platformId": "C9120AXE-E",
+      "softwareVersion": "17.9.4.27",
+      "role": "ACCESS",
+      "family": "Unified AP",
+      "reachabilityStatus": "Reachable",
+      "upTime": "40 days, 1:58:12.00",
+      "serialNumber": "FJC2335S0F1",
+      "type": "C9120AXE-E"
+    }
+  ],
+  "version": "1.0"
+}

@@ -1,0 +1,10 @@
+{
+  "totalCount": "5",
+  "imdata": [
+    {"fvCtx": {"attributes": {"dn": "uni/tn-Atlas-E07/ctx-vrf-prod", "name": "vrf-prod"}}},
+    {"fvBD": {"attributes": {"dn": "uni/tn-Atlas-E07/BD-bd-boutique", "name": "bd-boutique"}}},
+    {"vzBrCP": {"attributes": {"dn": "uni/tn-Atlas-E07/brc-web-vers-db", "name": "web-vers-db"}}},
+    {"fvAEPg": {"attributes": {"dn": "uni/tn-Atlas-E07/ap-boutique/epg-web", "name": "web"}}},
+    {"fvAEPg": {"attributes": {"dn": "uni/tn-Atlas-E07/ap-boutique/epg-db", "name": "db"}}}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "totalCount": "6",
+  "imdata": [
+    {"fvTenant": {"attributes": {"dn": "uni/tn-common", "name": "common", "descr": ""}}},
+    {"fvTenant": {"attributes": {"dn": "uni/tn-infra", "name": "infra", "descr": ""}}},
+    {"fvTenant": {"attributes": {"dn": "uni/tn-mgmt", "name": "mgmt", "descr": ""}}},
+    {"fvTenant": {"attributes": {"dn": "uni/tn-Heroes", "name": "Heroes", "descr": ""}}},
+    {"fvTenant": {"attributes": {"dn": "uni/tn-SnV", "name": "SnV", "descr": ""}}},
+    {"fvTenant": {"attributes": {"dn": "uni/tn-Atlas-E07", "name": "Atlas-E07", "descr": ""}}}
+  ]
+}

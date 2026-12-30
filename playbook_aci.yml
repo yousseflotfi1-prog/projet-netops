@@ -1,0 +1,126 @@
+---
+- name: "Bonus Niveau 4 - Deploiement SDN du tenant ACI avec Ansible (cisco.aci)"
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    etudiant: "{{ lookup('env', 'ETUDIANT') | default('E89', true) }}"
+    num_etudiant: "{{ (etudiant[1:] | int) }}"
+    apic_host: "{{ lookup('env', 'APIC_URL') | regex_replace('^https?://', '') | regex_replace('/$', '') }}"
+    apic_user: "{{ lookup('env', 'APIC_USER') }}"
+    apic_password: "{{ lookup('env', 'APIC_PASSWORD') }}"
+    tenant_nom: "Atlas-{{ etudiant }}"
+    passerelle_bd: "10.{{ 100 + (num_etudiant | int) }}.1.1"
+    etat: present
+
+  module_defaults:
+    group/cisco.aci.all:
+      host: "{{ apic_host }}"
+      username: "{{ apic_user }}"
+      password: "{{ apic_password }}"
+      use_ssl: true
+      validate_certs: false
+
+  tasks:
+    - name: "Supprimer le tenant complet (quand -e etat=absent)"
+      cisco.aci.aci_tenant:
+        tenant: "{{ tenant_nom }}"
+        state: absent
+      when: etat == 'absent'
+
+    - name: "Deployer l'architecture complete du tenant {{ tenant_nom }}"
+      when: etat == 'present'
+      block:
+        - name: "1. Creer le tenant {{ tenant_nom }}"
+          cisco.aci.aci_tenant:
+            tenant: "{{ tenant_nom }}"
+            description: "Projet NetOps, etudiant {{ etudiant }}"
+            state: present
+
+        - name: "2. Creer la VRF vrf-prod"
+          cisco.aci.aci_vrf:
+            tenant: "{{ tenant_nom }}"
+            vrf: vrf-prod
+            state: present
+
+        - name: "3. Creer le Bridge Domain bd-boutique rattache a vrf-prod"
+          cisco.aci.aci_bd:
+            tenant: "{{ tenant_nom }}"
+            bd: bd-boutique
+            vrf: vrf-prod
+            state: present
+
+        - name: "4. Ajouter le sous-reseau {{ passerelle_bd }}/24 au Bridge Domain"
+          cisco.aci.aci_bd_subnet:
+            tenant: "{{ tenant_nom }}"
+            bd: bd-boutique
+            gateway: "{{ passerelle_bd }}"
+            mask: 24
+            state: present
+
+        - name: "5. Creer le filtre postgresql"
+          cisco.aci.aci_filter:
+            tenant: "{{ tenant_nom }}"
+            filter: postgresql
+            state: present
+
+        - name: "6. Autoriser TCP 5432 dans le filtre postgresql"
+          cisco.aci.aci_filter_entry:
+            tenant: "{{ tenant_nom }}"
+            filter: postgresql
+            entry: tcp-5432
+            ether_type: ip
+            ip_protocol: tcp
+            dst_port: "5432"
+            state: present
+
+        - name: "7. Creer le contrat web-vers-db"
+          cisco.aci.aci_contract:
+            tenant: "{{ tenant_nom }}"
+            contract: web-vers-db
+            state: present
+
+        - name: "8. Creer le sujet sql dans le contrat web-vers-db"
+          cisco.aci.aci_contract_subject:
+            tenant: "{{ tenant_nom }}"
+            contract: web-vers-db
+            subject: sql
+            state: present
+
+        - name: "9. Associer le filtre postgresql au sujet sql"
+          cisco.aci.aci_contract_subject_to_filter:
+            tenant: "{{ tenant_nom }}"
+            contract: web-vers-db
+            subject: sql
+            filter: postgresql
+            state: present
+
+        - name: "10. Creer le profil applicatif boutique"
+          cisco.aci.aci_ap:
+            tenant: "{{ tenant_nom }}"
+            ap: boutique
+            state: present
+
+        - name: "11. Creer les EPG web et db dans le Bridge Domain bd-boutique"
+          cisco.aci.aci_epg:
+            tenant: "{{ tenant_nom }}"
+            ap: boutique
+            epg: "{{ item }}"
+            bd: bd-boutique
+            state: present
+          loop:
+            - web
+            - db
+
+        - name: "12. Lier le contrat web-vers-db (web = consumer, db = provider)"
+          cisco.aci.aci_epg_to_contract:
+            tenant: "{{ tenant_nom }}"
+            ap: boutique
+            epg: "{{ item.epg }}"
+            contract: web-vers-db
+            contract_type: "{{ item.role }}"
+            state: present
+          loop:
+            - { epg: "web", role: "consumer" }
+            - { epg: "db", role: "provider" }

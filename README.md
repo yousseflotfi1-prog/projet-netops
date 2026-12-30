@@ -61,3 +61,13 @@ Le script webex.py génère le rapport de santé du campus et l'envoie mis en fo
 ```
 python webex.py
 ```
+
+## Bonus : Playbook Ansible (cisco.aci)
+
+Le fichier playbook_aci.yml déploie et supprime de manière idempotente le tenant Atlas-E89 et ses objets (VRF, BD, EPG web/db, filtre et contrat PostgreSQL) avec la collection officielle cisco.aci :
+
+```
+ansible-galaxy collection install cisco.aci
+ansible-playbook playbook_aci.yml
+ansible-playbook playbook_aci.yml -e etat=absent
+```

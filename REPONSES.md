@@ -123,3 +123,22 @@ Exemple avec la requête **« 3. Un équipement par son nom »** pour `sw1` :
       ip address 10.100.89.1 255.255.255.255
      end
      ```
+     
+---
+
+## Niveau 4 · Datacenter SDN avec ACI
+
+1. **Lancez `deployer` deux fois : que se passe-t-il ? Pourquoi est-ce une qualité ?**
+   - L'APIC répond **`HTTP 200`** aux deux appels sans générer d'erreur ni créer de doublon : l'état du tenant `Atlas-E89` reste strictement identique.
+   - Cette propriété d'**idempotence** est essentielle en automatisation NetOps : un opérateur ou un pipeline CI/CD peut relancer un déploiement sans crainte après un doute ou une coupure réseau, avec la garantie d'obtenir exactement l'architecture cible sans effet de bord.
+
+2. **Quel EPG fournit le contrat, lequel le consomme ? Que se passe-t-il pour un flux HTTP de `web` vers `db` ?**
+   - L'EPG **`db`** **fournit** le contrat `web-vers-db` (`fvRsProv`, car PostgreSQL expose le service sur le port `TCP 5432`), et l'EPG **`web`** le **consomme** (`fvRsCons`).
+   - Par défaut, Cisco ACI applique un modèle **liste blanche (*Zero-Trust*)** qui bloque tout flux non autorisé explicitement entre deux EPG. Le contrat `web-vers-db` n'autorisant que le filtre `postgresql` (`TCP 5432`), un flux **HTTP (`TCP 80` / `443`)** de `web` vers `db` est **bloqué par la fabrique ACI**.
+
+3. **Ouvrez l'interface web de l'APIC et retrouvez votre tenant : quel lien voyez-vous entre l'objet de l'interface et votre JSON ?**
+   - L'arborescence graphique dans le menu gauche du tenant `Atlas-E89` correspond **exactement à l'arbre hiérarchique `"children"` du JSON envoyé** (*Management Information Tree* d'ACI) : `fvTenant` (`Atlas-E89`) contient `fvAp` (`boutique`) → `fvAEPg` (`web`, `db`), `fvCtx` (`vrf-prod`), `fvBD` (`bd-boutique` → `fvSubnet` `10.189.1.1/24`), `vzBrCP` (`web-vers-db`) et `vzFilter` (`postgresql`). L'interface web de l'APIC consomme elle-même exactement cette API REST.
+
+4. **Comparez avec le niveau 3 : ici, on décrit une intention ou on configure des équipements ?**
+   - Au **Niveau 3**, on configurait directement **un équipement individuel** (une interface IP précise sur un routeur IOS XE donné).
+   - Au **Niveau 4** avec ACI, **on décrit une intention applicative** (*approche déclarative / Intent-Based Networking*) : on indique au contrôleur central que les serveurs `web` ne doivent communiquer avec `db` qu'en `TCP 5432` sur le réseau `10.189.1.1/24`, sans jamais désigner de switch physique, de numéro de port, de VLAN ni d'ACL. C'est l'APIC qui traduit cette politique et configure automatiquement tous les switches du datacenter.

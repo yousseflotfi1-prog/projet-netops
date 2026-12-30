@@ -45,3 +45,11 @@ Scripts par niveau :
 ## Mode plan B
 
 Si une sandbox est inaccessible, passer PLAN_B=1 dans le fichier .env pour utiliser les fichiers enregistrés du dossier planb sans envoyer de requêtes réseau.
+
+## Bonus : Tests automatiques (pytest)
+
+Le fichier test_atlas.py teste automatiquement les modules des niveaux 1 à 5 hors-ligne en mode plan B :
+
+```
+pytest -v
+```

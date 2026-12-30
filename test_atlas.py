@@ -13,7 +13,7 @@ import inventaire
 import pytest
 import routeur
 import sante
-
+import webex
 
 def test_mode_planb_actif():
     """Vérifie que les tests tournent bien hors-ligne en mode Plan B."""
@@ -140,3 +140,8 @@ def test_atlas_argparse_et_commandes(cmd, capsys):
         atlas.COMMANDES[cmd]()
         sortie = capsys.readouterr().out
         assert commun.ETUDIANT in sortie
+def test_webex_planb():
+    """Bonus Webex : vérifie l'envoi simulé du rapport en mode Plan B."""
+    msg = webex.envoyer_rapport()
+    assert msg["roomId"] == "room-planb-e89"
+   

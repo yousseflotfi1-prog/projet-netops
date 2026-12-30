@@ -53,3 +53,11 @@ Le fichier test_atlas.py teste automatiquement les modules des niveaux 1 à 5 ho
 ```
 pytest -v
 ```
+
+## Bonus : Notification Webex par API
+
+Le script webex.py génère le rapport de santé du campus et l'envoie mis en forme dans un espace Webex via son API REST (variable WEBEX_TOKEN dans .env) :
+
+```
+python webex.py
+```
